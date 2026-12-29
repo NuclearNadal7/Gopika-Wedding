@@ -1,0 +1,548 @@
+<!doctype html>
+<!--
+  Gopika's wedding special | Quick setup
+  1. Replace assets/bride.jpg with Gopika's portrait (a vertical photo works best).
+  2. In assets/friend1 through assets/friend10, add photo1.jpg, photo2.jpg,
+     optional photo3.jpg and video.mp4 (H.264 video with AAC audio is recommended).
+  3. Edit the names and messages in friendsData below. You can also change the
+     file paths or delete a third photo path. Use exact filenames and capitals.
+  4. Keep the assets folder next to this file. Double-click index.html to start.
+     Missing media gets sample artwork and a silent preview clip. Reload to reset.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The One Where Gopika Gets Married</title>
+<script>
+  // Edit these entries in the order you want them revealed.
+  // Keep the quotation marks. Apostrophes and emoji are fine inside messages.
+  const bridePhoto = "assets/bride.jpg";
+  const friendsData = [
+    {
+      name: "Anjali",
+      message: "Gopika, remember when we’d plan our weddings in the back of a notebook? I don’t remember the flowers we picked, but I do remember promising I’d be right there next to you. I’ve been looking forward to today ever since.",
+      images: ["assets/friend1/photo1.jpg", "assets/friend1/photo2.jpg", "assets/friend1/photo3.jpg"],
+      video: "assets/friend1/video.mp4"
+    },
+    {
+      name: "Riya",
+      message: "I knew you were in love when you called to tell me about a perfectly ordinary Tuesday and couldn’t stop smiling. I hope you have a lifetime of Tuesdays just like that one.",
+      images: ["assets/friend2/photo1.jpg", "assets/friend2/photo2.jpg", "assets/friend2/photo3.jpg"],
+      video: "assets/friend2/video.mp4"
+    },
+    {
+      name: "Meera",
+      message: "Some of my favourite memories of us are the extra ten minutes we spend talking at the door after we’ve already said goodbye. I hope you two are still doing that when you’re eighty.",
+      images: ["assets/friend3/photo1.jpg", "assets/friend3/photo2.jpg", "assets/friend3/photo3.jpg"],
+      video: "assets/friend3/video.mp4"
+    },
+    {
+      name: "Neha",
+      message: "You once took two trains just to sit beside me on a bad day. That’s how you love people, Gopi. It makes me so happy to see you find someone who shows up for you like that, too.",
+      images: ["assets/friend4/photo1.jpg", "assets/friend4/photo2.jpg", "assets/friend4/photo3.jpg"],
+      video: "assets/friend4/video.mp4"
+    },
+    {
+      name: "Aditi",
+      message: "I’m still taking credit for telling you to reply to that message. Look at us now! You’re getting married and I’m trying to figure out how to cry without ruining my eyeliner. Love you, Gopika.",
+      images: ["assets/friend5/photo1.jpg", "assets/friend5/photo2.jpg", "assets/friend5/photo3.jpg"],
+      video: "assets/friend5/video.mp4"
+    },
+    {
+      name: "Shruti",
+      message: "My wish for your home is that it always sounds like our kitchen did on Sunday mornings. Music a little too loud, a kettle whistling and you laughing so hard you can barely finish the story.",
+      images: ["assets/friend6/photo1.jpg", "assets/friend6/photo2.jpg", "assets/friend6/photo3.jpg"],
+      video: "assets/friend6/video.mp4"
+    },
+    {
+      name: "Devika",
+      message: "We’ve lived in different cities for years, but every time I see your name light up my phone I’m back in our little room at college. Save me a spot on your new sofa. I’ll bring the snacks.",
+      images: ["assets/friend7/photo1.jpg", "assets/friend7/photo2.jpg", "assets/friend7/photo3.jpg"],
+      video: "assets/friend7/video.mp4"
+    },
+    {
+      name: "Nisha",
+      message: "Gopi, take a minute today to look around the room. Every single person there has a story about how you made their life a little better. I have far too many to fit in this message.",
+      images: ["assets/friend8/photo1.jpg", "assets/friend8/photo2.jpg", "assets/friend8/photo3.jpg"],
+      video: "assets/friend8/video.mp4"
+    },
+    {
+      name: "Kavya",
+      message: "I’ve watched you rehearse this dance in your living room in pyjamas. Now I get to watch you do it in your wedding sari. If you forget a step, look for me in the front row. I know them all.",
+      images: ["assets/friend9/photo1.jpg", "assets/friend9/photo2.jpg", "assets/friend9/photo3.jpg"],
+      video: "assets/friend9/video.mp4"
+    },
+    {
+      name: "Priya",
+      message: "One last thing from all of us, Gopika. You’ll always have a seat on our couch, a place at our table and ten people ready to answer when you call. We love you both. Now go get married!",
+      images: ["assets/friend10/photo1.jpg", "assets/friend10/photo2.jpg", "assets/friend10/photo3.jpg"],
+      video: "assets/friend10/video.mp4"
+    }
+  ];
+</script>
+<style>
+@font-face{font-family:Note;src:url("assets/design/Caveat_700Bold.ttf")}
+@font-face{font-family:DM;src:url("assets/design/DMSans_400Regular.ttf")}
+@font-face{font-family:DM;src:url("assets/design/DMSans_700Bold.ttf");font-weight:700}
+:root{--ink:#241d2e;--paper:#fff9ec;--purple:#d6c3ef;--yellow:#ffcf35;--coffee:#553528;--hand:Note,"Segoe Print",cursive}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 DM,Arial,sans-serif}
+button{cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0;touch-action:manipulation}
+button:disabled{cursor:default}
+button:focus-visible,a:focus-visible,video:focus-visible{outline:3px solid #2068b1;outline-offset:6px}
+button,svg,img{vertical-align:middle}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+svg{overflow:visible}
+.art{position:absolute;pointer-events:none;user-select:none}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.hero{isolation:isolate;position:relative;overflow:hidden;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 43% 38%,#e5d7f8 0%,transparent 69%),linear-gradient(120deg,#d9c7f1,#c2aaea)}
+.hero:after,.episode:after{content:"";position:absolute;inset:0;pointer-events:none;background:url("assets/design/grain.png");opacity:.065;mix-blend-mode:multiply;z-index:-1}
+.bar{width:min(90%,1410px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(22px,4vh,48px) 0 10px;z-index:2}
+.brand{width:clamp(166px,16vw,243px);color:#19161d;display:block}
+.menu,.action,.round{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:700;border-radius:100px;transition:transform .2s,background .2s,box-shadow .2s}
+.menu{font-size:15px;border:1.6px solid #362944;padding:10px 18px;line-height:1.4;background:#ffffff18;gap:10px}
+.menu svg{width:19px;height:19px}
+.stage{width:min(86%,1220px);margin:auto;display:grid;grid-template-columns:54% 42%;gap:4%;align-items:center;padding:clamp(25px,5vh,90px) 0 clamp(60px,10vh,145px)}
+.intro{text-align:center;position:relative;z-index:1}
+h1{line-height:1;color:#1d1921;font-weight:400;font-family:var(--hand)}
+.script{display:block;font-size:clamp(46px,5.1vw,74px);letter-spacing:-.025em}
+.name{display:block;width:98%;margin:clamp(13px,1.75vw,25px) auto clamp(13px,1.4vw,20px)}
+.married{position:relative;width:max-content;margin:auto}
+.swash{width:100%;bottom:-16%;left:0;z-index:-1}
+.welcome{font-size:clamp(16px,1.38vw,21px);margin:clamp(32px,3vw,49px) auto 26px;line-height:1.55;max-width:24em;color:#3e324d;text-wrap:balance}
+.action{background:var(--ink);padding:17px 29px;color:white;line-height:1.4;box-shadow:0 4px 0 #0002;letter-spacing:.005em}
+.action svg{width:18px;height:18px}
+.portrait{position:relative;margin:0 auto;width:93%;max-width:460px;transform:rotate(5deg);z-index:1}
+.frame{display:block;position:relative;width:100%;aspect-ratio:400/476;filter:drop-shadow(3px 9px 5px #46265942)}
+.frame img{position:absolute;inset:7.5% 9%;height:85%;width:82%;object-fit:cover;object-position:50% 40%;background:#fbcd43}
+.frameArt{width:100%;height:100%;inset:0}
+.sparks{top:-6%;left:-10%;width:15%;transform:rotate(2deg)}
+.caption{position:absolute;bottom:-7%;left:13%;font:clamp(24px,2.35vw,36px)/1 var(--hand);white-space:nowrap;transform:rotate(-10deg)}
+.caption svg{width:2.1em;bottom:19%;left:108%}
+.heart{width:22%;right:-8%;bottom:3%;transform:rotate(8deg)}
+.skyline{bottom:0;width:100%;height:clamp(110px,17vw,270px);left:0;z-index:-1;color:#8564b5;opacity:.36}
+.ground{height:clamp(61px,8vh,92px);position:relative;background:var(--paper);display:flex;align-items:center;justify-content:center}
+.tear{left:-1%;width:102%;height:29px;bottom:calc(100% - 1px)}
+.sofa,.cup{filter:drop-shadow(1px 4px 1px #36234326)}
+.sofa{left:4.1%;bottom:20%;width:clamp(160px,18.4vw,330px);transform:rotate(-5deg)}
+.cup{bottom:22%;right:6%;width:clamp(82px,9.5vw,160px);transform:rotate(9deg)}
+.signature{font:clamp(21px,1.85vw,30px)/1 var(--hand);margin-bottom:9px;color:var(--coffee);display:flex;gap:7px;align-items:center}
+.signature svg{width:1em}
+.star{width:2.8%;color:#fff7d6}
+.s1{top:15%;left:8%}
+.s2{top:59%;left:4%;width:1.9%}
+.s3{bottom:19%;left:55%;width:2.2%}
+.s4{right:3%;top:20%;width:2.2%}
+.s5{bottom:20%;right:26%;width:1.55%}
+.episode{position:relative;isolation:isolate;text-align:center;padding:66px 22px 76px;overflow:hidden;outline:none;background:var(--paper);border-top:2px dashed #775d8752}
+.episode:nth-child(even){background:#eadff8}
+.epbar{max-width:880px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+.count{display:flex;align-items:center;gap:12px;font-size:13px;text-transform:uppercase;letter-spacing:.13em;font-weight:700}
+.dots{display:inline-flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:100%;background:#ef4d3e}
+.dots i:nth-child(2){background:#159ecd}
+.dots i:nth-child(3){background:#f6bd16}
+.episode h2,.end h2{font:clamp(44px,6vw,80px)/1.1 var(--hand);margin:29px 0 20px;overflow-wrap:anywhere}
+.episode p{font-size:clamp(17px,1.6vw,21px);max-width:638px;margin:auto;line-height:1.7;text-wrap:pretty;white-space:pre-line;overflow-wrap:anywhere}
+.gallery{max-width:880px;margin:45px auto 40px;display:flex;gap:2.5%;justify-content:center;align-items:center}
+.snap{position:relative;flex:1;max-width:32%;padding:1.15% 1.15% 3%;background:#fff;box-shadow:1px 4px 13px #35233925;transform:rotate(-4deg);transition:transform .2s;cursor:zoom-in}
+.snap:nth-child(2){transform:rotate(3deg)}
+.snap:nth-child(3){transform:rotate(-2deg)}
+.snap:after{position:absolute;content:"";width:36%;height:10%;left:31%;top:-4%;transform:rotate(-6deg);background:repeating-linear-gradient(65deg,#ffffff32 0 4px,#0000 4px 7px),#ffd666bb}
+.snap:nth-child(2):after{background-color:#b8a0e3b5;transform:rotate(7deg)}
+.snap img{width:100%;aspect-ratio:1/1;object-fit:cover}
+.player{margin:0 auto 32px;max-width:730px;position:relative}
+video{width:100%;max-height:75svh;display:block;border-radius:16px;background:#211b29;box-shadow:0 4px 18px #392f4a16}
+.player small{display:block;font-size:14px;margin-top:12px;color:#63536c}
+.end{padding:0 0 10px}
+.end h2{font-size:clamp(38px,5vw,65px)}
+dialog{position:fixed;inset:0;background:var(--paper);border:0;color:var(--ink);width:min(420px,91vw);padding:24px;border-radius:24px;max-height:88svh}
+dialog::backdrop{background:#17101ecc;backdrop-filter:blur(4px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.dialogTop h2{font:40px/1.2 var(--hand)}
+.round{width:42px;height:42px;flex-shrink:0;background:#e8dbf8}
+.round svg{width:21px;height:21px}
+#list button{display:flex;gap:16px;align-items:center;text-align:left;width:100%;border-top:1px solid #e1d8cf;padding:13px 10px;font-size:16px;overflow-wrap:anywhere}
+#list button:disabled{color:#796f80}
+#list button span{font:24px/1 var(--hand);color:#8561a1}
+#list .next{background:#e6d5f9;border-radius:8px;font-weight:700}
+#lightbox{padding:0;border-radius:0;background:transparent;color:white;width:100%;height:100%;max-height:none;max-width:none;overflow:hidden}
+#lightbox::backdrop{background:#120d18f5}
+#lightbox[open]{display:flex;align-items:center;justify-content:center}
+#large{max-width:92%;max-height:84%;object-fit:contain}
+#lightbox button{position:absolute;background:#24182dbf;border:1px solid #fff9;width:46px;height:46px}
+#closePhoto{top:3%;right:3%}
+#prev{left:3%}
+#next{right:3%}
+#counter{position:absolute;bottom:3%;font-size:15px}
+@media(hover:hover){
+  .action:hover,.round:hover,.menu:hover{transform:translateY(-3px)}
+  .menu:hover,.round:hover,#list button:enabled:hover{background:#ffffffab}
+  .action:hover{background:#493358;box-shadow:0 6px 12px #41205e36}
+  .snap:hover{transform:scale(1.07) rotate(0);z-index:2}
+  .frame:hover{filter:drop-shadow(3px 10px 9px #4626595c)}
+}
+@media(min-width:761px) and (max-height:820px){
+  .stage{width:min(86%,138vh + 98px);padding:24px 0 75px}
+  .portrait{max-width:49vh}
+  .script{font-size:min(5.1vw,7.7vh)}
+  .name{width:min(98%,70vh);margin:15px auto}
+  .welcome{margin:30px auto 20px;font-size:clamp(16px,1.6vw,18px)}
+  .sofa{max-width:30vh}
+  .cup{max-width:16vh}
+}
+@media(max-width:760px){
+  .bar{width:89%;padding:22px 0 0}
+  .brand{width:145px}
+  .menu{font-size:13px;gap:7px;padding:8px 13px}
+  .menu svg{width:16px;height:16px}
+  .hero{min-height:100svh}
+  .stage{display:contents}
+  .intro{display:contents}
+  h1{margin:clamp(21px,3.6svh,40px) auto 0;position:relative;z-index:1;width:min(85%,425px)}
+  .name{margin:12px auto 9px}
+  .script{font-size:clamp(34px,9.3vw,48px)}
+  .portrait{grid-row:3;width:min(61vw,32svh,300px);min-width:188px;margin:clamp(22px,3.3svh,36px) auto 0}
+  .caption{font-size:clamp(18px,5.5vw,26px);bottom:-8%}
+  .welcome{margin:clamp(35px,5.5svh,55px) auto 17px;width:min(89%,364px);font-size:16px;line-height:1.45;z-index:1}
+  .action{padding:14px 23px;font-size:16px;justify-self:center}
+  .intro .action{z-index:1;margin:0 auto 76px}
+  .ground{height:51px}
+  .signature{margin:14px 0 0;font-size:18px}
+  .sofa{width:min(31%,165px);bottom:48%}
+  .cup{width:min(16%,82px);bottom:57%}
+  .skyline{height:158px;width:165%;left:-27%}
+  .s1{left:5%;top:32%;width:6%}
+  .s2{left:9%;top:58%;width:4%}
+  .s3{left:88%;bottom:53%;width:5%}
+  .s4{width:5%;top:11%;right:7%}
+  .s5{display:none}
+  .episode{padding:34px 16px 46px}
+  .count{font-size:11px;gap:7px;letter-spacing:.08em}
+  .episode p{line-height:1.55}
+  .gallery{gap:1%;margin:30px auto;flex-wrap:wrap}
+  .snap{max-width:46%;flex-basis:46%;padding:1.8% 1.8% 5%}
+  .snap:nth-child(3){margin-top:-4%;transform:rotate(-1deg)}
+  #prev,#next{bottom:2%}
+  #counter{bottom:3.5%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <symbol id="twinkle" viewBox="0 0 50 55"><path fill="currentColor" d="M18 1C20 21 22 22 36 25Q21 28 18 51Q15 29 1 26Q15 24 18 1M39 0Q40 12 49 13Q41 15 39 25Q37 15 30 14Q37 12 39 0"/></symbol>
+  <symbol id="heart" viewBox="0 0 86 78"><path d="M35 74C29 57 -11 31 6 11C17 -2 34 7 39 27C55 -9 88 -2 81 24C76 43 44 56 35 74Z" fill="#f35145" stroke="#281d2a" stroke-width="3.7" stroke-linejoin="round"/><path d="M12 24Q11 10 21 14" fill="none" stroke="#fff6e2" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="episodesIcon" viewBox="0 0 24 24"><path d="M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.3"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M4 3Q4 0 7 2L21 10Q24 12 21 14L7 22Q4 24 4 21Z" fill="currentColor"/></symbol>
+  <linearGradient id="gold" x2=".85" y2="1"><stop stop-color="#fff091"/><stop offset=".28" stop-color="#ffce35"/><stop offset=".6" stop-color="#ffe064"/><stop offset="1" stop-color="#efa615"/></linearGradient>
+  <g id="curl" fill="url(#gold)" stroke="#b57213" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M21 84Q16 73 19 66C3 65 0 47 13 39C-4 27 3 12 14 14C12 1 27 -4 39 13C47 0 65 3 66 19Q73 16 84 21C74 31 66 34 54 30Q44 40 33 33Q39 46 30 54Q34 66 21 84Z"/>
+    <path d="M18 25C8 6 36 10 36 31C52 38 65 21 55 14C46 7 39 21 47 24Q47 15 52 19Q55 25 44 26C34 0 17 4 18 10" fill="#ffdc50"/>
+    <path d="M25 18C6 8 10 36 31 36C38 52 21 65 14 55C7 46 21 39 24 47Q15 47 19 52Q25 55 26 44C0 34 4 17 10 18" fill="#ffdc50"/>
+    <path d="M13 13Q18 27 30 30Q27 17 13 13Z" fill="#ffee95"/>
+    <path d="M23 59l-2 10M59 23l10-2M9 28q-3-9 3-10M42 14q8-11 19-1" fill="none" stroke="#fff29b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g id="crest" fill="url(#gold)" stroke="#bb7916" stroke-width="1.5">
+    <path d="M-55 24C-31 23 -31 3 -10 14Q-8 9 0 4Q8 9 10 14C31 3 31 23 55 24Q37 34 22 29Q6 39 0 33Q-6 39 -22 29Q-37 34 -55 24Z"/>
+    <path d="M0 29C-20 16 -31 32 -20 33C-14 33 -15 25 -20 28M0 29C20 16 31 32 20 33C14 33 15 25 20 28M0 29Q-8 22 0 12Q8 22 0 29" fill="#ffe578"/>
+  </g>
+</defs></svg>
+<main>
+  <section class="hero" id="home" aria-label="Wedding special">
+    <header class="bar">
+      <svg class="brand" viewBox="0 0 331 50" role="img" aria-label="Friends">
+        <g stroke="currentColor" fill="none" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 45L5 6L35 4M4 25L26 23M63 46L62 6C94 -5 101 19 65 23L92 46M118 6L119 44M173 5L146 6L147 45L175 43M146 25L166 24M201 45L200 5L227 44L226 4M253 6L254 45C297 43 282 2 253 6M326 9C315 -1 294 9 307 19L322 28C340 41 312 52 301 41"/>
+        </g>
+        <g fill="#ee483b"><circle cx="43" cy="25" r="4.6"/><circle cx="186" cy="25" r="4.6"/></g>
+        <g fill="#169bd1"><circle cx="105" cy="25" r="4.6"/><circle cx="240" cy="25" r="4.6"/></g>
+        <g fill="#ffce1f"><circle cx="132" cy="25" r="4.6"/><circle cx="290" cy="25" r="4.6"/></g>
+      </svg>
+      <button class="menu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#episodesIcon"/></svg>Episodes</button>
+    </header>
+    <div class="stage">
+      <div class="intro">
+        <h1 aria-label="The One Where Gopika Gets Married">
+          <span class="script">The One Where</span>
+          <svg class="name" viewBox="0 0 600 99" role="img" aria-label="Gopika">
+            <g stroke="currentColor" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="none">
+              <path d="M69 14C37 -9 4 23 6 54C8 99 60 108 74 61L74 52L47 54"/>
+              <path d="M142 9C106 18 113 93 153 92C200 92 195 -2 149 7Q142 7 135 13"/>
+              <path d="M235 91L232 10C293 -7 304 48 235 51"/>
+              <path d="M339 8L341 91"/>
+              <path d="M395 9L397 91M455 6L397 49L459 92"/>
+              <path d="M504 92L536 7L574 91M518 60L560 58" transform="translate(9 0) scale(1.02 1)"/>
+            </g>
+            <circle fill="#f44539" cx="96" cy="50" r="8.2"/>
+            <circle fill="#129cdb" cx="208" cy="50" r="8.2"/>
+            <circle fill="#ffca14" cx="311" cy="50" r="8.2"/>
+            <circle fill="#f44539" cx="368" cy="50" r="8.2"/>
+            <circle fill="#129cdb" cx="482" cy="50" r="8.2"/>
+          </svg>
+          <span class="script married">Gets Married<svg class="art swash" viewBox="0 0 332 24" aria-hidden="true"><path fill="#ffcb23" d="M2 16C57 2 217 -7 322 11Q339 15 326 17C220 7 85 12 6 22Z"/><path d="M34 22Q188 4 300 20" stroke="#ffcb23" stroke-width="2.8" fill="none"/></svg></span>
+        </h1>
+        <p class="welcome">Gopika, before you say “I do”, ten of your friends have something to say to you.</p>
+        <button id="start" class="action"><svg aria-hidden="true"><use href="#play"/></svg><span>Play first episode</span></button>
+      </div>
+      <div class="portrait">
+        <button class="frame" aria-label="Enlarge the bridal portrait">
+          <img id="bride" alt="The bride">
+          <svg class="art frameArt" viewBox="0 0 400 476" aria-hidden="true">
+            <rect x="27" y="27" width="346" height="422" fill="none" stroke="#a46415" stroke-width="28" rx="3"/>
+            <rect x="27" y="25" width="346" height="422" fill="none" stroke="url(#gold)" stroke-width="25" rx="3"/>
+            <rect x="20" y="18" width="360" height="436" fill="none" stroke="#fff39a" stroke-width="4"/>
+            <rect x="26" y="24" width="348" height="424" fill="none" stroke="#d69117" stroke-width="2"/>
+            <rect x="34" y="32" width="332" height="408" fill="none" stroke="#fff29a" stroke-width="3"/>
+            <use href="#curl"/><use href="#curl" transform="translate(400 0) scale(-1 1)"/>
+            <use href="#curl" transform="translate(0 476) scale(1 -1)"/><use href="#curl" transform="translate(400 476) scale(-1 -1)"/>
+            <use href="#crest" transform="translate(200 0)"/><use href="#crest" transform="translate(200 475) scale(1 -1)"/>
+            <use href="#crest" transform="translate(0 238) rotate(-90)"/><use href="#crest" transform="translate(400 238) rotate(90)"/>
+          </svg>
+        </button>
+        <svg class="art sparks" viewBox="0 0 60 60" aria-hidden="true"><path d="M41 33L16 13M49 20L46 1M27 45L3 41" fill="none" stroke="#fffdf6" stroke-width="5.5" stroke-linecap="round"/></svg>
+        <svg class="art heart" viewBox="0 0 86 78" aria-hidden="true"><use href="#heart"/></svg>
+        <span class="caption">Our bride!<svg class="art" viewBox="0 0 77 40" aria-hidden="true"><path d="M2 29Q42 43 72 5M52 8L73 4L69 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="3" stroke-linecap="round"/></svg></span>
+      </div>
+    </div>
+    <svg class="art star s1" viewBox="0 0 50 55" aria-hidden="true"><use href="#twinkle"/></svg>
+    <svg class="art star s2" viewBox="0 0 50 55" aria-hidden="true"><use href="#twinkle"/></svg>
+    <svg class="art star s3" viewBox="0 0 50 55" aria-hidden="true"><use href="#twinkle"/></svg>
+    <svg class="art star s4" viewBox="0 0 50 55" aria-hidden="true"><use href="#twinkle"/></svg>
+    <svg class="art star s5" viewBox="0 0 50 55" aria-hidden="true"><use href="#twinkle"/></svg>
+    <svg class="art skyline" aria-hidden="true" viewBox="0 0 1400 230" preserveAspectRatio="none" id="city"></svg>
+    <div class="ground">
+      <svg class="art tear" viewBox="0 0 1400 30" preserveAspectRatio="none" aria-hidden="true"><path id="rip" fill="var(--paper)"/></svg>
+      <img class="art sofa" alt="" src="assets/design/sofa.webp">
+      <span class="signature">Made with <svg viewBox="0 0 86 78" aria-label="love" role="img"><use href="#heart"/></svg> by your friends</span>
+      <img class="art cup" alt="" src="assets/design/cup.webp">
+    </div>
+  </section>
+  <section id="wishes" aria-label="Friends’ wishes"></section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialogTop"><h2 id="guideTitle">Episodes</h2><button class="round" aria-label="Close episodes"><svg><use href="#cross"/></svg></button></div>
+  <nav id="list" aria-label="Episode guide"></nav>
+</dialog>
+<dialog id="lightbox" aria-label="Full size photo">
+  <img id="large" alt="">
+  <button class="round" id="closePhoto" aria-label="Close photo"><svg><use href="#cross"/></svg></button>
+  <button class="round" id="prev" aria-label="Previous photo"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+  <button class="round" id="next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
+  <span id="counter" aria-live="polite"></span>
+</dialog>
+<script>
+"use strict";
+const $ = selector => document.querySelector(selector);
+const wishes = $("#wishes"), guide = $("#guide"), lightbox = $("#lightbox");
+const number = n => String(n).padStart(2,"0");
+const samples = {
+  bride: "assets/design/sample.jpg",
+  movie: "assets/design/preview.mp4",
+  pictures: ["assets/design/coffee.svg","assets/design/envelope.svg","assets/design/sofa.svg"]
+};
+
+// The hand-torn paper edge and the two layers of the skyline are decorative only.
+function decorate() {
+  let seed = 17;
+  function rand(n) { seed = seed * 16807 % 2147483647; return Math.floor(n*seed/2147483647); }
+  let edge = "M0 30";
+  for(let x=0;x<=1404;x+=3) edge+=" L"+x+" "+(14+5*Math.sin(x/78)+2*Math.cos(x/21)+rand(5));
+  $("#rip").setAttribute("d",edge+" L1404 30 Z");
+  let city = "";
+  for(let layer=0;layer<2;layer++){
+    let buildings="", windows="";
+    for(let x=-6;x<1400;){
+      let w = 20+rand(40), y=109+rand(54)+layer*35-32*Math.cos(x/210);
+      buildings+="M"+x+" 230V"+y+"h"+w+"V230Z";
+      if(rand(3)===1) buildings+="M"+(x+6)+" "+y+"v-7h"+(w/2)+"v7Z";
+      for(let col=x+6;col<x+w-4;col+=9) for(let row=y+9;row<215;row+=12)
+        if(rand(3)===1) windows+="M"+col+" "+row+"h4v6h-4Z";
+      x+=w-1;
+    }
+    city+='<g opacity="'+(layer?.75:.55)+'"><path fill="currentColor" d="'+buildings+'"/><path fill="#ddcaf6" opacity=".65" d="'+windows+'"/></g>';
+  }
+  $("#city").innerHTML=city+'<path fill="currentColor" d="M303 180V96h7V70h5V54h5V39h5L329 3l3 36h5v15h5v16h5v26h7v84ZM1105 178V99h6V72h5V61l9-15 2-24 3 24 9 15v11h5v27h6v79Z"/>';
+}
+decorate();
+function pauseOthers(except) {
+  document.querySelectorAll("video").forEach(v => { if(v!==except && !v.paused) v.pause(); });
+}
+document.addEventListener("play", e => {
+  if(e.target instanceof HTMLVideoElement) pauseOthers(e.target);
+},true);
+
+function goTo(element) {
+  pauseOthers();
+  element.focus({preventScroll:true});
+  element.scrollIntoView({block:"start"});
+}
+function goHome(){
+  pauseOthers();
+  $("#start").focus({preventScroll:true});
+  window.scrollTo({top:0});
+}
+
+// Create only the chosen episode. Unopened names and media stay off the page.
+const opened = [];
+function openEpisode(index) {
+  if(index < 0 || index > opened.length || index >= friendsData.length) return;
+  if(opened[index]) return goTo(opened[index]);
+  const friend = friendsData[index];
+  const card = document.createElement("article");
+  card.className="episode";
+  card.tabIndex=-1;
+  card.setAttribute("aria-labelledby","episode"+index);
+  card.innerHTML = `
+    <div class="epbar">
+      <div class="count"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span> Episode ${number(index+1)} of ${friendsData.length}</div>
+      <button class="menu" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#episodesIcon"/></svg>Episodes</button>
+    </div>
+    <h2 id="episode${index}"></h2>
+    <p></p>
+    <div class="gallery"></div>
+    <div class="player"><video controls preload="metadata" playsinline></video><small hidden></small></div>
+    <button class="action continue"><span></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>`;
+  card.querySelector("h2").textContent="The One From "+friend.name;
+  card.querySelector("p").textContent=friend.message;
+  card.querySelector(".menu").onclick=showGuide;
+  const gallery=card.querySelector(".gallery");
+  // If two photos load, hide a missing third one. With none, show sample artwork.
+  const photos=friend.images.map((path,i)=>{
+    const button=document.createElement("button");
+    button.className="snap";
+    const photo=new Image();
+    photo.alt=friend.name+" and Gopika, photo "+(i+1);
+    button.setAttribute("aria-label","Enlarge photo "+(i+1)+" from "+friend.name);
+    button.append(photo);
+    gallery.append(button);
+    button.onclick=()=>showPhotos(gallery,photo);
+    photo.onerror=()=>{
+      photo.onerror=null;
+      photo.dataset.sample="true";
+      photo.alt="Illustration in place of photo "+(i+1);
+      photo.src=samples.pictures[i%3];
+    };
+    photo.onload=()=>{
+      if(photos.some(p=>!p.complete || !p.naturalWidth)) return;
+      const count=photos.filter(p=>!p.dataset.sample && p.naturalWidth).length;
+      photos.forEach(p=>{p.parentNode.hidden=!!p.dataset.sample && count>0;});
+    };
+    photo.src=path;
+    return photo;
+  });
+  const video=card.querySelector("video"), note=card.querySelector("small");
+  video.setAttribute("aria-label","Video message from "+friend.name);
+  video.onerror=()=>{
+    note.hidden=false;
+    if(video.dataset.sample){
+      video.hidden=true;
+      note.textContent="Video unavailable. Check "+friend.video+" and the MP4 format.";
+      return;
+    }
+    note.textContent="Sample clip · Add a playable video at "+friend.video;
+    video.dataset.sample="true";
+    video.poster="assets/design/title.jpg";
+    video.src=samples.movie;
+  };
+  video.src=friend.video;
+  const next=card.querySelector(".continue");
+  if(index===friendsData.length-1){
+    const finale=document.createElement("div");
+    finale.className="end";
+    finale.innerHTML='<h2>To your happily ever after! <svg width="40" height="40" viewBox="0 0 86 78" aria-hidden="true"><use href="#heart"/></svg></h2>';
+    next.before(finale);
+    next.querySelector("span").textContent="Back to the beginning";
+    next.onclick=goHome;
+  }else{
+    next.querySelector("span").textContent="Reveal next friend";
+    next.onclick=()=>openEpisode(index+1);
+  }
+  if(index>0) opened[index-1].querySelector(".continue span").textContent="Next episode";
+  wishes.append(card);
+  opened.push(card);
+  $("#start span").textContent="Watch from the start";
+  goTo(card);
+}
+$("#start").onclick=()=>openEpisode(0);
+function showGuide(){
+  const list=$("#list");
+  list.replaceChildren();
+  function row(n,title,action,cls="") {
+    const button=document.createElement("button");
+    const tag=document.createElement("span");
+    tag.textContent=n;
+    button.append(tag,document.createTextNode(title));
+    button.className=cls;
+    button.disabled=!action;
+    if(action) button.onclick=()=>{guide.close();action();};
+    list.append(button);
+  }
+  row("♡","Wedding special",goHome);
+  friendsData.forEach((friend,i)=>{
+    if(i<opened.length) row(number(i+1),"The One From "+friend.name,()=>openEpisode(i));
+    else if(i===opened.length) row(number(i+1),i?"Reveal next friend":"Reveal first friend",()=>openEpisode(i),"next");
+    else row(number(i+1),"A surprise");
+  });
+  pauseOthers();
+  guide.showModal();
+  guide.scrollTop=0;
+}
+$(".bar .menu").onclick=showGuide;
+$("#guide .round").onclick=()=>guide.close();
+guide.onclick=e=>{
+  if(e.target===guide){
+    const r=guide.getBoundingClientRect();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) guide.close();
+  }
+};
+
+// Native dialogs support Escape, keyboard focus and returning to the clicked photo.
+let currentGroup=[], photoIndex=0;
+function showPhotos(container,clicked){
+  pauseOthers();
+  currentGroup=Array.from(container.querySelectorAll("button:not([hidden]) img"));
+  if(clicked.id==="bride") currentGroup=[clicked];
+  photoIndex=currentGroup.indexOf(clicked);
+  changePhoto(0);
+  lightbox.showModal();
+}
+function changePhoto(step){
+  const n=currentGroup.length;
+  photoIndex=(photoIndex+step+n)%n;
+  const photo=currentGroup[photoIndex];
+  $("#large").src=photo.src;
+  $("#large").alt=photo.alt;
+  $("#counter").textContent=n>1?(photoIndex+1)+" / "+n:"";
+  $("#prev").hidden=$("#next").hidden=n<=1;
+}
+$("#prev").onclick=()=>changePhoto(-1);
+$("#next").onclick=()=>changePhoto(1);
+$("#closePhoto").onclick=()=>lightbox.close();
+lightbox.onclick=e=>{ if(e.target===lightbox) lightbox.close(); };
+lightbox.onkeydown=e=>{
+  if(e.key==="ArrowLeft") changePhoto(-1);
+  if(e.key==="ArrowRight") changePhoto(1);
+};
+let touch;
+lightbox.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null;};
+lightbox.ontouchend=e=>{
+  if(!touch) return;
+  const dx=e.changedTouches[0].clientX-touch.clientX;
+  if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-touch.clientY)) changePhoto(dx<0?1:-1);
+  touch=null;
+};
+const bride=$("#bride");
+bride.onerror=()=>{bride.onerror=null;bride.src=samples.bride;};
+bride.src=bridePhoto;
+$(".frame").onclick=()=>showPhotos($(".portrait"),bride);
+</script>
+</body>
+</html>
